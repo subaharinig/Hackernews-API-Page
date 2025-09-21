@@ -1,0 +1,160 @@
+/* ================================
+  Global Styles & Fonts
+=================================*/
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: #85acf5;
+  color: #333;
+}
+
+/* ================================
+  Main App Container
+=================================*/
+.app-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 80px 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  align-items: center;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 1rem;
+}
+
+.app-header h1 {
+  font-size: 2.5rem;
+  color: #1f0a6c; /* Hacker News Orange */
+  margin: 0;
+}
+
+.app-header p {
+  font-size: 1.1rem;
+  color: #d14b4b;
+  margin-top: 0.25rem;
+}
+
+/* ================================
+  News List & Items
+=================================*/
+.news-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.news-item {
+  background-color: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.news-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.rank {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: #828282;
+  padding-top: 2px;
+}
+
+.story-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.story-title {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #000;
+  text-decoration: none;
+}
+
+.story-title:hover {
+  text-decoration: underline;
+}
+
+.domain {
+  font-size: 0.9rem;
+  color: #828282;
+  margin-left: 0.5rem;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  font-size: 0.85rem;
+  color: #828282;
+}
+
+/* ================================
+  Loading Skeleton Animation
+=================================*/
+.skeleton {
+  background-color: #fff;
+  cursor: wait;
+}
+
+.skeleton-rank {
+  width: 20px;
+  height: 20px;
+  background-color: #e0e0e0;
+  border-radius: 4px;
+}
+
+.skeleton-content {
+  flex: 1;
+}
+
+.skeleton-title {
+  width: 80%;
+  height: 20px;
+  background-color: #e0e0e0;
+  border-radius: 4px;
+  margin-bottom: 0.75rem;
+}
+
+.skeleton-meta {
+  width: 50%;
+  height: 16px;
+  background-color: #e0e0e0;
+  border-radius: 4px;
+}
+
+/* Shimmer Animation */
+.skeleton .skeleton-rank,
+.skeleton .skeleton-title,
+.skeleton .skeleton-meta {
+  animation: shimmer 1.5s infinite linear;
+  background: linear-gradient(90deg, #e0e0e0 25%, #f0f0f0 50%, #e0e0e0 75%);
+  background-size: 200% 100%;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
